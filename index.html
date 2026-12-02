@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AB-410 Study Card</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f141c">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, calm and direct
+   IDEA a punch card: one hole per study day, punched when both blocks are done
+   PICTURE the 30-hole card coloured by exam area, beside today's two-block session
+   COLOUR white / deep slate night; Dataverse green, Apps plum, Automate blue, review ink
+   TYPE Space Grotesk 500/700 + Inter
+   LAYOUT laptop: today session left, punch card right; phone: title, today, card, rules */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f141c);--ink:light-dark(#0d1420,#e9eef5);--mute:light-dark(#5a6576,#9aa6b8);--line:light-dark(#dde3ea,#253041);--panel:light-dark(#f4f6f9,#161d28);--F:light-dark(#0b8a55,#3fcf8e);--A:light-dark(#8a2d7f,#e07ad3);--L:light-dark(#1f5fe0,#6f9dff);--R:light-dark(#3a4352,#c3ccd8);--ok:light-dark(#0b8a55,#3fcf8e);--bad:light-dark(#c62f2f,#ff7a7a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,4vw,44px);font-weight:700;text-wrap:balance}
+h2{font-size:24px;font-weight:700}
+h3{font-size:18px;font-weight:500}
+a{color:inherit}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+.stats{display:flex;gap:28px;flex-wrap:wrap}
+.stat b{display:block;font:700 clamp(26px,3vw,34px)/1 "Space Grotesk",sans-serif;white-space:nowrap}
+.stat span{color:var(--mute);font-size:14px}
+.sync{color:var(--mute);font-size:13px;margin-top:6px}
+.main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;margin-top:24px;align-items:start}
+.today{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.thead{padding:20px 22px;color:#fff;background:var(--c)}
+.thead small{display:block;font-size:14px;opacity:.9}
+.thead h2{font-size:clamp(26px,3vw,34px);margin-top:4px}
+.blk{padding:18px 22px;border-top:1px solid var(--line)}
+.blk:first-of-type{border-top:0}
+.blk h3{display:flex;gap:10px;align-items:baseline}
+.blk h3 em{font-style:normal;color:var(--mute);font-size:14px;font-family:Inter,sans-serif}
+.blk ol{margin:10px 0 0;padding-left:20px}
+.blk li{margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip,button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.chip:hover,button:hover{border-color:var(--c,var(--L))}
+button:focus-visible,.chip:focus-visible,.hole:focus-visible{outline:3px solid var(--c,var(--L));outline-offset:2px}
+.primary{background:var(--c);border-color:var(--c);color:#fff;font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:10px;padding:18px 22px;border-top:1px solid var(--line);background:var(--panel)}
+.note{font-size:14px;color:var(--mute);margin-top:8px}
+.card{border:1px solid var(--line);border-radius:14px;padding:20px 20px 16px;background:var(--panel)}
+.wk{display:grid;grid-template-columns:4.6em repeat(5,minmax(0,1fr));gap:8px;align-items:center;margin-top:10px}
+.wk span{font-size:13px;color:var(--mute);line-height:1.2}
+.hole{aspect-ratio:1;border-radius:50%;border:2px solid var(--h);background:transparent;color:var(--h);font:700 15px "Space Grotesk",sans-serif;cursor:pointer;display:grid;place-items:center;padding:0;min-height:0;transition:transform .15s}
+.hole.done{background:var(--h);color:var(--bg)}
+.hole.sel{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+.hole.next:not(.done){border-style:dashed;border-width:3px}
+.buf{grid-column:1/-1;font-size:13px;color:var(--mute);border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:6px 0;margin-top:10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--h);margin-right:6px;vertical-align:-1px}
+.quiz{padding:0 22px 18px}
+.q{border-top:1px solid var(--line);padding:14px 0}
+.q p{margin:0 0 8px;font-weight:500}
+.opts{display:grid;gap:6px}
+.opts button{justify-content:flex-start;text-align:left;padding:10px 14px;min-height:44px;line-height:1.35;height:auto}
+.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}
+.opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 13%,transparent)}
+.why{font-size:14px;color:var(--mute);margin-top:6px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:18px 28px;border-top:1px solid var(--line)}
+.rules div b{display:block;font-family:"Space Grotesk",sans-serif;font-size:17px;margin-bottom:4px}
+.rules p{margin:0;color:var(--mute);font-size:15px}
+textarea{width:100%;font:15px/1.45 Inter,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:10px}
+.hide{display:none!important}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.hole.pop{transform:scale(1.18)}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap top">
+  <div>
+    <h1>AB-410 study card</h1>
+    <div class="sync" id="sync">Progress is saved in this browser. To move it to another device, use the progress code under the punch card.</div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="sDone">0/30</b><span>days done</span></div>
+    <div class="stat"><b id="sWeek">0</b><span>days touched this week</span></div>
+    <div class="stat"><b id="sFinish">–</b><span>finish at 5 days a week</span></div>
+  </div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap main">
+  <section class="today" id="today" aria-live="polite">
+    <div class="thead"><small id="tMeta"></small><h2 id="tTitle"></h2></div>
+    <div class="blk">
+      <h3>Learn <em>60 min</em></h3>
+      <ol>
+        <li><b>Questions first, 15 min.</b> Copy the quiz prompt and paste it into your work Copilot.</li>
+        <li><b>Watch, don't read, 30 min.</b> Find a video for anything you missed.</li>
+        <li><b>Learn modules for gaps only, 15 min.</b> Read only the sections you're still unsure of.</li>
+      </ol>
+      <p class="note" id="tLearn"></p>
+      <div class="chips">
+        <button class="primary" id="copyBtn" type="button">Copy Copilot quiz prompt</button>
+        <a class="chip" id="ytLink" href="#" target="_blank" rel="noopener">Videos</a>
+        <a class="chip" id="mlLink" href="#" target="_blank" rel="noopener">Learn modules</a>
+      </div>
+      <textarea id="copyBox" class="hide" rows="4" readonly aria-label="Copilot prompt"></textarea>
+    </div>
+    <div class="blk">
+      <h3>Build <em>60 min, dev environment</em></h3>
+      <p style="margin:8px 0 0" id="tBuild"></p>
+    </div>
+    <div class="actions">
+      <button class="primary" id="doneBtn" type="button">Done both blocks: punch it</button>
+      <button id="touchBtn" type="button">Did the 15-min version</button>
+      <button id="nextBtn" type="button" class="hide">Back to next day</button>
+    </div>
+  </section>
+
+  <aside class="card" aria-label="Punch card">
+    <h2>Punch card</h2>
+    <p class="note" style="margin-top:6px">Do the next unpunched day each time you sit down. Tap any hole to view that day.</p>
+    <div id="grid"></div>
+    <div class="legend">
+      <span style="--h:var(--F)"><i></i>Foundation 25–30%</span>
+      <span style="--h:var(--A)"><i></i>Apps 25–30%</span>
+      <span style="--h:var(--L)"><i></i>Logic and automation 40–45%</span>
+      <span style="--h:var(--R)"><i></i>Review</span>
+    </div>
+    <div class="chips" style="margin-top:16px">
+      <button id="undoBtn" type="button">Undo last punch</button>
+    </div>
+    <h3 style="margin-top:20px">Move progress between devices</h3>
+    <p class="note">On the device you studied on, copy the code. On the other device, paste it in the box and load it.</p>
+    <div class="chips">
+      <button id="expBtn" type="button">Copy progress code</button>
+      <button id="impBtn" type="button">Load pasted code</button>
+    </div>
+    <textarea id="xfer" rows="3" aria-label="Progress code" placeholder="Paste a progress code here"></textarea>
+    <p class="note" id="xferMsg" role="status"></p>
+  </aside>
+</div></main>
+
+<section class="band"><div class="wrap rules">
+  <div><b>Tie it to a habit</b><p>Learn after morning coffee, Build after dinner. A fixed trigger beats a free hour.</p></div>
+  <div><b>Bad day: 15 minutes</b><p>Do the Copilot quiz only and tap "15-min version". It keeps the habit going without punching the day.</p></div>
+  <div><b>One block only? Build</b><p>Logic and automation is 40–45% of the exam, and building sticks better than reading.</p></div>
+  <div><b>Saturday catch-up, Sunday off</b><p>At most one missed day on Saturday. A missed day just moves the finish back, so nothing piles up.</p></div>
+  <div><b>Already know it?</b><p>5 out of 5 on a topic you use at work: punch it and spend the time on Days 5–8 and 21–24.</p></div>
+  <div><b>Use the official sources</b><p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-410" target="_blank" rel="noopener">Study guide</a> and <a href="https://learn.microsoft.com/en-us/credentials/certifications/intelligent-applications-builder-associate/" target="_blank" rel="noopener">certification page</a>, which has the free practice assessment and booking.</p></div>
+</div></section>
+
+<script>
+{
+const D=[
+["F","Setup and baseline","Power Platform overview, environment types and Dataverse basics","Take the free official practice assessment cold for a baseline, then skim the study guide.","Create a developer environment (not the default one) and a solution called Help Desk.","Lisa Crosbie","Power Platform developer environment"],
+["F","Tables and columns","Dataverse tables, column types, table properties and the data workspace","","Create Ticket, Asset and Location tables, including one made with Copilot in the data workspace.","Lisa Crosbie","Dataverse tables columns"],
+["F","Relationships","Dataverse 1:N and N:N relationships and cascade behaviour","","Relate Ticket to Asset and Contact, and set the cascade rules.","Lisa Crosbie","Dataverse relationships"],
+["F","Views and forms","Dataverse public views and main forms","","Build a Ticket main form and three views: My open, High priority and All.","Lisa Crosbie","Dataverse views forms"],
+["F","AI in Dataverse","Dataverse prompt columns and row summaries","Videos are thin here, so use the Learn modules.","Add a prompt column that summarises ticket descriptions, and turn on row summaries.","Lisa Crosbie","Dataverse prompt column"],
+["F","Security","Dataverse security roles, business units, teams and column security","","Create Agent and Manager roles. Hide one column from Agents and test it.","Lisa Crosbie","Dataverse security roles"],
+["F","Environments and ALM","Environment types, managed vs unmanaged solutions and pipelines","Videos are thin here, so use the Learn modules.","Export the solution as managed and import it into a second environment, or set up a pipeline.","Lisa Crosbie","Power Platform pipelines ALM"],
+["F","Designing with AI tools","Plan designer, built-in agents and extensibility options","","Give Plan designer a written requirement and compare its output to what you built.","Lisa Crosbie","Power Apps plan designer"],
+["A","Model-driven app","Model-driven app designer, navigation and generative pages","","Put together the Help Desk app and add one generative page from a prompt.","Lisa Crosbie","model-driven app generative pages"],
+["A","Charts and access","Model-driven charts, dashboards, and role-based access to apps, forms and views","","Make a tickets-by-status chart and dashboard, then share the app by role. Book the exam today.","Lisa Crosbie","model-driven charts dashboards"],
+["A","Canvas app from data","Canvas apps from Dataverse and Power Fx fundamentals","","Generate a canvas app from the Ticket table.","Shane Young","canvas app Dataverse"],
+["A","Variables and collections","Power Fx Set, UpdateContext, Collect and delegation","","Build a filter screen using a collection. Note any delegation warnings.","Shane Young","Power Apps collections variables delegation"],
+["A","Reusable components","Named formulas, user-defined functions and component libraries","","Add one named formula, one UDF, and a header component in a library.","Shane Young","Power Apps named formulas user defined functions"],
+["A","Quality and testing","Canvas error handling (IfError, App.OnError), accessibility, responsive layout and Monitor","","Add error handling, run the accessibility checker, and trace a session in Monitor.","Shane Young","Power Apps error handling Monitor"],
+["A","Apps to flows and agents","Running flows from canvas apps, and creating a Copilot Studio agent from a canvas app","","Add a button that runs a flow, then create an agent from the app.","Shane Young","Power Apps run flow Copilot Studio agent"],
+["L","Triggers","Power Automate automated, instant and scheduled triggers, and the Dataverse trigger","","Build a flow that runs when a Ticket is created.","Reza Dorrani","Power Automate Dataverse trigger"],
+["L","Connectors","Standard vs premium connectors, custom connectors and connection references","","Send a Teams or Outlook notification using a connection reference in the solution.","Reza Dorrani","Power Automate connection references"],
+["L","Approvals","Power Automate approvals, sequential vs parallel","","Add an approval for high-priority tickets.","Reza Dorrani","Power Automate approvals"],
+["L","Flow control","Conditions, switch, apply to each, do until, and scopes for try/catch","","Build an escalation flow with a try/catch scope.","Reza Dorrani","Power Automate scope try catch"],
+["L","Testing flows","Run history, configure run after, retries and resubmit","","Break a flow on purpose, then diagnose and fix it.","Reza Dorrani","Power Automate error handling run after"],
+["L","Prompts","AI Hub prompts built from templates and from blank","Videos are thin here, so use the Learn modules.","Build a prompt that picks a ticket category.","Lisa Crosbie","AI Hub prompt Power Platform"],
+["L","Prompt knowledge and settings","AI Hub prompt inputs, knowledge sources, and model and output settings","Videos are thin here, so use the Learn modules.","Add Dataverse knowledge and inputs to the prompt, then try a different model.","Lisa Crosbie","AI Builder prompt knowledge Dataverse"],
+["L","Using prompts","Calling AI Hub prompts from canvas apps and cloud flows","","Call the prompt from a flow and from the canvas app.","Reza Dorrani","run a prompt Power Automate"],
+["L","AI models","Prebuilt and custom AI models in apps and flows","","Use a prebuilt model, for example sentiment or document processing, in a flow.","Reza Dorrani","AI Builder prebuilt models"],
+["L","Business rules and process flows","Dataverse business rules and business process flows","","Add a rule that makes a field required for high priority, and a ticket lifecycle process flow.","Lisa Crosbie","business rules business process flow"],
+["L","Calculated, rollup and formula columns","Formula, calculated and rollup columns, and choosing between rules, flows and formulas","","Add a formula column for SLA days and a rollup of tickets per asset.","Lisa Crosbie","Dataverse formula columns rollup"],
+["R","Review Area 1","Dataverse, security, environments and ALM","Retake the official practice assessment and list the topics you missed.","Redo the lab for your weakest topic.","",""],
+["R","Review Area 2","Model-driven and canvas apps","Reread the modules for any canvas or model-driven topics you missed.","Rebuild one canvas feature from scratch without notes.","",""],
+["R","Review Area 3","Cloud flows, AI Hub prompts and business logic","Go back over the flows, AI Hub and business logic topics you missed.","Build one new flow end to end without notes.","",""],
+["R","Exam readiness","All AB-410 skill areas","Do a final practice assessment. Aim for 80% or more before you sit the exam.","Try the exam sandbox and do a light review only. Write the exam within 3 days.","",""]
+];
+const WK=["Wk 1 Dec 7","Wk 2 Dec 14","Wk 3 Jan 4","Wk 4 Jan 11","Wk 5 Jan 18","Wk 6 Jan 25"];
+const AREA={F:"Foundation",A:"Intelligent apps",L:"Logic and automation",R:"Review"};
+const KEY="ab410-card-v1";
+let S={done:{},touch:[],log:[]};
+let view=null;
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,"0");
+const ds=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const enc=encodeURIComponent;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+
+const nextDay=()=>{for(let i=1;i<=30;i++)if(!S.done[i])return i;return 30};
+const inBuf=d=>{const k=ds(d);return k>="2026-12-21"&&k<="2027-01-03"};
+function finish(){
+  let left=30-Object.keys(S.done).length;
+  if(!left)return "Done";
+  const d=new Date();d.setHours(12);
+  if(S.done[nextDay()-1]===ds(d)||S.touch.includes(ds(d)))d.setDate(d.getDate()+1);
+  while(true){const w=d.getDay();if(w>0&&w<6&&!inBuf(d)){left--;if(!left)break}d.setDate(d.getDate()+1)}
+  return d.toLocaleDateString("en-CA",{month:"short",day:"numeric"});
+}
+function weekTouched(){
+  const now=new Date();now.setHours(12);const mon=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7));
+  const days=new Set([...Object.values(S.done),...S.touch].filter(k=>k>=ds(mon)));
+  return days.size;
+}
+function render(){
+  const n=view||nextDay(),d=D[n-1],c="var(--"+d[0]+")";
+  $("today").style.setProperty("--c",c);
+  $("tMeta").textContent="Day "+n+" of 30 · "+AREA[d[0]]+(S.done[n]?" · done "+S.done[n]:"");
+  $("tTitle").textContent=d[1];
+  $("tLearn").textContent=(d[3]?d[3]+" ":"")+"Today's topic: "+d[2]+".";
+  $("tBuild").textContent=d[4];
+  const yq=d[5]?d[5]+" "+d[6]:"AB-410 "+d[2];
+  $("ytLink").href="https://www.youtube.com/results?search_query="+enc(yq);
+  $("ytLink").textContent=d[5]?"Videos: "+d[5]:"Videos";
+  $("mlLink").href="https://learn.microsoft.com/en-us/search/?terms="+enc(d[6]||d[2]);
+  $("doneBtn").textContent=S.done[n]?"Un-punch this day":"Done both blocks: punch it";
+  $("nextBtn").classList.toggle("hide",!view||view===nextDay());
+  $("copyBox").value=prompt(d);
+  $("sDone").textContent=Object.keys(S.done).length+"/30";
+  $("sWeek").textContent=weekTouched();
+  $("sFinish").textContent=finish();
+  const nx=nextDay();
+  let h="";
+  for(let w=0;w<6;w++){
+    if(w===2)h+='<div class="buf">Holiday buffer Dec 21 – Jan 3: no new material</div>';
+    h+='<div class="wk"><span>'+WK[w]+'</span>';
+    for(let i=w*5+1;i<=w*5+5;i++){const a=D[i-1][0];
+      h+='<button type="button" class="hole'+(S.done[i]?" done":"")+(i===n?" sel":"")+(i===nx?" next":"")+'" style="--h:var(--'+a+')" data-d="'+i+'" aria-label="Day '+i+': '+esc(D[i-1][1])+(S.done[i]?", done":"")+'">'+i+'</button>'}
+    h+='</div>';
+  }
+  $("grid").innerHTML=h;
+}
+const prompt=d=>"I'm studying for Microsoft exam AB-410 (Building Intelligent Applications). Give me 5 exam-style multiple-choice scenario questions on: "+d[2]+". Show all 5 questions first, then after I answer, tell me which I got wrong and explain why in 2 sentences each.";
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function punch(n){
+  if(S.done[n]){delete S.done[n];S.log=S.log.filter(x=>x!==n)}
+  else{S.done[n]=ds(new Date());S.log.push(n);if(!view||view===n)view=null}
+  save();render();
+  const el=document.querySelector('.hole[data-d="'+n+'"]');if(el){el.classList.add("pop");setTimeout(()=>el.classList.remove("pop"),220)}
+}
+$("doneBtn").addEventListener("click",()=>punch(view||nextDay()));
+$("touchBtn").addEventListener("click",()=>{const k=ds(new Date());if(!S.touch.includes(k))S.touch.push(k);save();render();$("touchBtn").textContent="Logged. Habit kept."});
+$("nextBtn").addEventListener("click",()=>{view=null;render()});
+$("undoBtn").addEventListener("click",()=>{const n=S.log.pop();if(n){delete S.done[n];save();render()}});
+$("grid").addEventListener("click",e=>{const b=e.target.closest(".hole");if(!b)return;view=+b.dataset.d;if(view===nextDay())view=null;render();$("today").scrollIntoView({behavior:"smooth",block:"start"})});
+$("copyBtn").addEventListener("click",()=>{const t=$("copyBox").value;const box=$("copyBox");
+  const show=()=>{box.classList.remove("hide");box.select();$("copyBtn").textContent="Select and copy the text below"};
+  try{navigator.clipboard.writeText(t).then(()=>{$("copyBtn").textContent="Copied";setTimeout(()=>$("copyBtn").textContent="Copy Copilot quiz prompt",1800)},show)}catch(e){show()}});
+
+$("expBtn").addEventListener("click",()=>{const t=btoa(JSON.stringify({done:S.done,touch:S.touch.slice(-60),log:S.log.slice(-60)}));const box=$("xfer");box.value=t;box.select();
+  try{navigator.clipboard.writeText(t).then(()=>{$("xferMsg").textContent="Code copied. Paste it on your other device."},()=>{$("xferMsg").textContent="Code is in the box. Select it and copy."})}catch(e){$("xferMsg").textContent="Code is in the box. Select it and copy."}});
+$("impBtn").addEventListener("click",()=>{try{const v=JSON.parse(atob($("xfer").value.trim()));if(!v||typeof v.done!=="object")throw 0;
+  S.done=v.done;S.touch=Array.isArray(v.touch)?v.touch:[];S.log=Array.isArray(v.log)?v.log:[];view=null;save();render();$("xferMsg").textContent="Progress loaded: "+Object.keys(S.done).length+" days done."}
+  catch(e){$("xferMsg").textContent="That code didn't work. Copy it again from the other device."}});
+
+render();
+}
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+</body>
+</html>
